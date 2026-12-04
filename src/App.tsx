@@ -1,5 +1,6 @@
 import React from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { I18nProvider } from './context/I18nContext';
 import { LoadingProvider } from './context/LoadingContext';
@@ -16,6 +17,7 @@ function App() {
       <I18nProvider>
         <AuthProvider>
           <LoadingProvider>
+            <BrowserRouter>
             {/* Accessibility: Skip to content link */}
             <SkipToContent />
             
@@ -24,6 +26,7 @@ function App() {
             
             {/* Main application router */}
             <AppRouter />
+            </BrowserRouter>
           </LoadingProvider>
         </AuthProvider>
       </I18nProvider>
