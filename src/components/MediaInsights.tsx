@@ -303,10 +303,6 @@ export function MediaInsights() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | 'image' | 'video' | 'audio'>('all');
 
-  useEffect(() => {
-    fetchMediaFiles();
-  }, [filter, fetchMediaFiles]);
-
   const fetchMediaFiles = useCallback(async () => {
     try {
       const { data, error } = await supabase
@@ -329,6 +325,10 @@ export function MediaInsights() {
     
     setLoading(false);
   }, [filter]);
+
+  useEffect(() => {
+    fetchMediaFiles();
+  }, [filter, fetchMediaFiles]);
 
   const getFileIcon = (mimeType: string) => {
     if (mimeType.startsWith('image/')) return <Image size={20} color={colors.primary.teal} />;

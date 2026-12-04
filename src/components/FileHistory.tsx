@@ -211,12 +211,6 @@ export function FileHistory() {
     fetchFiles();
   }, []);
 
-  useEffect(() => {
-    if (selectedFile) {
-      fetchFileHistory(selectedFile);
-    }
-  }, [selectedFile, fetchFileHistory]);
-
   async function fetchFiles() {
     try {
       const { data, error } = await supabase
@@ -287,6 +281,12 @@ export function FileHistory() {
       setHistoryEntries([]);
     }
   }, [files]);
+
+  useEffect(() => {
+    if (selectedFile) {
+      fetchFileHistory(selectedFile);
+    }
+  }, [selectedFile, fetchFileHistory]);
 
   return (
     <div className="space-y-6">

@@ -1,6 +1,5 @@
 import React, { Suspense, lazy } from 'react';
 import {
-  BrowserRouter,
   Routes,
   Route,
   Navigate,
@@ -199,9 +198,11 @@ const RouteWrapper: React.FC<{
 };
 
 // Main router component
+// The BrowserRouter lives in App.tsx so app-wide chrome (SkipToContent,
+// NavigationProgress) that calls useLocation() sits inside it too.
 export const AppRouter: React.FC = () => {
   return (
-    <BrowserRouter>
+    <>
       <RouteErrorBoundary>
         <Routes>
           {routes.map((route, index) => (
@@ -225,7 +226,7 @@ export const AppRouter: React.FC = () => {
           ))}
         </Routes>
       </RouteErrorBoundary>
-    </BrowserRouter>
+    </>
   );
 };
 
